@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poppy bouquet</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  body { display: grid; place-items: center; }
+  video { width: 100vw; height: 100vh; height: 100dvh; object-fit: contain; cursor: pointer; }
+</style>
+</head>
+<body>
+<video id="bouquet" src="poppies_clean.mp4" autoplay muted loop playsinline
+       aria-label="An animated poppy bouquet. Tap to pause or play."
+       tabindex="0"></video>
+<script>
+  const video = document.getElementById("bouquet");
+  const toggle = () => video.paused ? video.play() : video.pause();
+  video.addEventListener("click", toggle);
+  video.addEventListener("keydown", e => {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+  });
+</script>
+</body>
+</html>
